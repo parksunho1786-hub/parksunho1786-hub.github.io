@@ -180,9 +180,9 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 /* ── 신뢰 바 ────────────────────────────────────────── */
-.trustbar { background: var(--ink); color: #dbe6f3; }
+.trustbar { background: #3E5242; color: #e2ebe5; }
 .trustbar ul {
-  list-style: none; display: grid; grid-template-columns: repeat(3, 1fr);
+  list-style: none; display: grid; grid-template-columns: repeat(5, 1fr);
 }
 .trustbar li {
   padding: 20px 24px; font-size: 14px; line-height: 1.55;
@@ -190,7 +190,7 @@ ul, ol { margin: 0; padding: 0; }
 }
 .trustbar li:first-child { border-left: 0; padding-left: 0; }
 .trustbar strong { display: block; color: #fff; font-size: 15px; margin-bottom: 2px; }
-@media (max-width: 760px) {
+@media (max-width: 1000px) {
   .trustbar ul { grid-template-columns: 1fr; }
   .trustbar li { border-left: 0; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
   .trustbar li:first-child { border-top: 0; }
