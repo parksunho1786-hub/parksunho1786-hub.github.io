@@ -79,6 +79,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://hueanswer.kr/cases/cerebral-atherosclerosis-i70.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hueanswer.kr/cases/carotid-mra-i65.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hueanswer.kr/cases/lacunar-infarction-i63.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://hueanswer.kr/faq.html</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
