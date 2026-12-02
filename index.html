@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://hueanswer.kr/">
 <link rel="icon" type="image/png" href="assets/hueanswer-logo.png">
 <link rel="apple-touch-icon" href="assets/hueanswer-logo.png">
-<link rel="stylesheet" href="assets/styles.css?v=261125">
+<link rel="stylesheet" href="assets/styles.css?v=261202">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="휴앤서손해사정">
@@ -1020,7 +1020,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var s=document.querySelector('.ha-steps');
   if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   s.classList.add('js');
-  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){s.classList.add('on');o.disconnect();}},{threshold:.25}).observe(s);
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){s.classList.add('on');o.disconnect();}},{threshold:.1}).observe(s);
 })();
 </script>
 
