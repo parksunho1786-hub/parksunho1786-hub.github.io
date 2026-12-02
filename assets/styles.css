@@ -278,19 +278,29 @@ ul, ol { margin: 0; padding: 0; }
     width: 3px; height: 16px; transform-origin: top;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ha-steps.js li { opacity: 0; transform: translateY(16px); }
-  .ha-steps.js li + li::before { transform: scaleX(0); }
-  .ha-steps.on li { animation: ha-in .5s cubic-bezier(.2, .7, .3, 1) forwards; }
-  .ha-steps.on li + li::before { animation: ha-line .35s ease-out forwards; }
-  .ha-steps.on li:nth-child(1) { animation-delay: 0s; }
-  .ha-steps.on li:nth-child(2), .ha-steps.on li:nth-child(2)::before { animation-delay: .45s; }
-  .ha-steps.on li:nth-child(3), .ha-steps.on li:nth-child(3)::before { animation-delay: .9s; }
-  .ha-steps.on li:nth-child(4), .ha-steps.on li:nth-child(4)::before { animation-delay: 1.35s; }
-  @media (max-width: 860px) { .ha-steps.js li + li::before { transform: scaleY(0); } }
+.ha-steps li { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.ha-steps li { animation: ha-cycle 6.4s ease-in-out infinite; }
+.ha-steps li .n { animation: ha-num 6.4s ease-in-out infinite; }
+.ha-steps li + li::before { animation: ha-line-cycle 6.4s ease-in-out infinite; }
+.ha-steps li:nth-child(1), .ha-steps li:nth-child(1) .n { animation-delay: 0s; }
+.ha-steps li:nth-child(2), .ha-steps li:nth-child(2) .n, .ha-steps li:nth-child(2)::before { animation-delay: 1.6s; }
+.ha-steps li:nth-child(3), .ha-steps li:nth-child(3) .n, .ha-steps li:nth-child(3)::before { animation-delay: 3.2s; }
+.ha-steps li:nth-child(4), .ha-steps li:nth-child(4) .n, .ha-steps li:nth-child(4)::before { animation-delay: 4.8s; }
+@keyframes ha-cycle {
+  0%, 100% { border-color: var(--sky); box-shadow: 0 2px 10px rgba(36,48,40,.04); background: #fffdf9; transform: translateY(0); }
+  10%, 22% { border-color: var(--sky-deep); box-shadow: 0 12px 28px rgba(78,107,85,.2); background: #f4f8f4; transform: translateY(-4px); }
+  32% { border-color: var(--sky); box-shadow: 0 2px 10px rgba(36,48,40,.04); background: #fffdf9; transform: translateY(0); }
 }
-@keyframes ha-in { to { opacity: 1; transform: none; } }
-@keyframes ha-line { to { transform: none; } }
+@keyframes ha-num {
+  0%, 100% { background: var(--sky-deep); transform: scale(1); box-shadow: none; }
+  10%, 22% { background: #35543c; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(143,163,142,.28); }
+  32% { background: var(--sky-deep); transform: scale(1); box-shadow: none; }
+}
+@keyframes ha-line-cycle {
+  0%, 100% { background: var(--sky); }
+  10%, 22% { background: #35543c; }
+  32% { background: var(--sky); }
+}
 
 /* ── 역할 범위 ──────────────────────────────────────── */
 .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
