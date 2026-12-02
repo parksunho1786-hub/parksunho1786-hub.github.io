@@ -748,35 +748,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="section" id="process">
+<section class="section ha-steps" id="process" aria-labelledby="ha-steps-title">
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">진행 절차</p>
-      <h2>맡기시면 이 순서로 진행합니다</h2>
+      <h2 id="ha-steps-title">상담은 이렇게 진행됩니다</h2>
       <p>첫 통화에서 결론을 약속하지 않습니다. 서류를 보고 판단한 뒤, 다시 볼 수 있는 지점과 어려운 지점을 함께 말씀드립니다.</p>
     </div>
 
-    <ol class="process">
-      <li>
-        <p class="step-no">STEP 1</p>
-        <h3>사건 접수와 1차 검토</h3>
-        <p>증권·진단서·보험회사 통보서를 받아 담보 구조와 거절 사유를 확인합니다. 이 단계는 비용을 받지 않습니다.</p>
-      </li>
-      <li>
-        <p class="step-no">STEP 2</p>
-        <h3>약관과 의무기록 대조</h3>
-        <p>가입 시점의 원본 약관을 공시실에서 확보해, 진단확정 요건과 면책 문언을 사건 기록과 하나씩 맞춰 봅니다.</p>
-      </li>
-      <li>
-        <p class="step-no">STEP 3</p>
-        <h3>손해사정서 작성·제출</h3>
-        <p>쟁점별 근거를 정리한 손해사정서를 작성해 보험회사에 제출합니다. 필요하면 전문의 자문 의견을 함께 붙입니다.</p>
-      </li>
-      <li>
-        <p class="step-no">STEP 4</p>
-        <h3>의견 제출과 자문 대응</h3>
-        <p>보험회사의 보정 요구나 의료자문 질의에 답하고, 동시감정이 진행되면 의학적 소견과 약관 적용에 관한 의견을 냅니다.</p>
-      </li>
+    <ol>
+      <li><span class="n">1</span><h3>상담 신청</h3><p><b>네이버 톡톡이나 전화로 상황을 알려 주세요.</b> 거절·감액 통보서를 사진으로 그대로 보내 주셔도 됩니다.</p></li>
+      <li><span class="n">2</span><h3>1차 검토</h3><p><b>보험증권, 진단서, 검사 판독지, 통보서</b>를 받아 검토합니다. 1차 검토는 비용 없이 진행합니다.</p></li>
+      <li><span class="n">3</span><h3>보수 안내</h3><p>맡기시기로 하면 <b>보수는 업무를 시작하기 전에 서면으로 안내</b>하고 동의를 받은 뒤 진행합니다.</p></li>
+      <li><span class="n">4</span><h3>손해사정서 제출</h3><p>약관과 의무기록을 대조해 <b>손해사정서</b>를 작성하고 보험회사에 제출합니다.</p></li>
     </ol>
   </div>
 </section>
@@ -1030,6 +1014,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a class="bar-call" href="tel:+821093531786">전화 상담</a>
   <a class="bar-form" href="https://docs.google.com/forms/d/e/1FAIpQLSdsLeFMJb6o6sW3B9MimHcWE5OlORG36SDebBqVE-jyn53_ng/viewform" target="_blank" rel="noopener">무료 사건 검토</a>
 </div>
+
+<script>
+(function(){
+  var s=document.querySelector('.ha-steps');
+  if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  s.classList.add('js');
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){s.classList.add('on');o.disconnect();}},{threshold:.25}).observe(s);
+})();
+</script>
 
 </body>
 </html>
