@@ -533,3 +533,24 @@ main li > a,
   body { font-size: 11pt; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #666; }
 }
+
+/* 심장·뇌혈관 섹션 그림 (2026. 12. 5.) */
+.has-heart { position: relative; }
+.heart-beat { position: absolute; top: -6px; right: 0; width: 360px; }
+.mon { background: #0b120e; border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow); border: 1px solid #1d2a22; }
+.mon-top, .mon-bot { display: flex; justify-content: space-between; align-items: center; font: 600 13px/1.2 system-ui, sans-serif; color: #5ee08a; }
+.mon-top { margin-bottom: 6px; } .mon-bot { margin-top: 6px; color: #7fd3ff; }
+.mon-bot span:last-child { color: #f5c26b; }
+.mon-hr b { font-size: 30px; margin-left: 4px; }
+.mon-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #ff4d4d; margin-right: 6px; animation: mon-dot .83s ease-out infinite; }
+.mon svg { display: block; width: 100%; height: 150px; }
+.mon-trace path { fill: none; stroke: #5ee08a; stroke-width: 2.4; stroke-linejoin: round; filter: drop-shadow(0 0 3px #5ee08a); }
+.mon-trace { animation: mon-scroll 4.6s linear infinite; }
+@keyframes mon-scroll { from { transform: translateX(0); } to { transform: translateX(-340px); } }
+@keyframes mon-dot { 0% { transform: scale(1.3); opacity: 1; } 60%, 100% { transform: scale(1); opacity: .45; } }
+.brain-flow { position: absolute; top: -6px; right: 0; width: 360px; margin: 0; }
+.brain-flow img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow); animation: bf-pulse 2.4s ease-in-out infinite; }
+.brain-flow figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); text-align: right; }
+@keyframes bf-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18) saturate(1.15); } }
+@media (max-width: 1180px) { .heart-beat, .brain-flow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .mon-trace, .mon-dot, .brain-flow img { animation: none; } }
