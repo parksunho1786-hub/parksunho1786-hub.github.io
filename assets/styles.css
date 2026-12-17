@@ -549,8 +549,88 @@ main li > a,
 @keyframes mon-scroll { from { transform: translateX(0); } to { transform: translateX(-340px); } }
 @keyframes mon-dot { 0% { transform: scale(1.3); opacity: 1; } 60%, 100% { transform: scale(1); opacity: .45; } }
 .brain-flow { position: absolute; top: -6px; right: 0; width: 360px; margin: 0; }
-.brain-flow img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: var(--shadow); animation: bf-pulse 2.4s ease-in-out infinite; }
 .brain-flow figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); text-align: right; }
-@keyframes bf-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18) saturate(1.15); } }
-@media (max-width: 1180px) { .heart-beat, .brain-flow { display: none; } }
-@media (prefers-reduced-motion: reduce) { .mon-trace, .mon-dot, .brain-flow img { animation: none; } }
+.kcd { font-family: Cambria, "Times New Roman", serif; font-weight: 700; }
+.mon-bot .kcd { font-size: 15px; }
+/* 뇌혈관 CTA 화면: 혈관 위를 흐르는 조영 펄스 + 위아래로 지나는 스캔선 */
+.mon svg.cta-view { height: auto; aspect-ratio: 340 / 260; }
+.cta-skull { fill: rgba(94, 224, 138, .03); stroke: #24402f; stroke-width: 1.4; }
+.cta-vessel path, .cta-pulse path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cta-vessel path { stroke: #5ee08a; opacity: .8; }
+.cta-vessel { filter: drop-shadow(0 0 2px rgba(94, 224, 138, .6)); }
+.cta-pulse path { stroke: #b9ffd2; stroke-width: 2.6; stroke-dasharray: 16 84; filter: drop-shadow(0 0 3px #5ee08a); animation: cta-flow 1.66s linear infinite; }
+.cta-scan { animation: cta-scan 4.6s ease-in-out infinite; }
+@keyframes cta-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes cta-scan { 0%, 100% { transform: translateY(-40px); } 50% { transform: translateY(240px); } }
+/* 첫 화면 모니터: 심전도 + 질병코드가 차례로 바뀌는 대조 화면 */
+@media (min-width: 901px) {
+  .hero-grid { row-gap: 20px; }
+  .hero-grid > div:first-child { grid-row: span 2; }
+}
+.hero-mon .mon svg { height: 100px; }
+.hm-code { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #1d2a22; font: 600 13px/1.2 system-ui, sans-serif; color: #7fd3ff; }
+.hm-roll { position: relative; flex: 1; height: 26px; }
+.hm-roll span { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; color: #cfe9d8; opacity: 0; animation: hm-roll 9.2s infinite; }
+.hm-roll .kcd { font-size: 22px; color: #f5c26b; }
+.hm-roll span:nth-child(2) { animation-delay: 2.3s; }
+.hm-roll span:nth-child(3) { animation-delay: 4.6s; }
+.hm-roll span:nth-child(4) { animation-delay: 6.9s; }
+.hm-scan { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; margin-top: 8px; font: 600 12px/1.2 system-ui, sans-serif; color: #7fd3ff; }
+.hm-scan i { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #5ee08a 0 40%, #1d2a22 40%) no-repeat; background-size: 250% 100%; box-shadow: 0 0 6px rgba(94, 224, 138, .35); animation: hm-scan 2.3s ease-in-out infinite; }
+@keyframes hm-roll { 0% { opacity: 0; transform: translateY(8px); } 4%, 22% { opacity: 1; transform: none; } 26%, 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes hm-scan { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (max-width: 900px) {
+  .hero-grid { gap: 0; }
+  .hero-grid > div:first-child { display: contents; }
+  .hero-grid .eyebrow { justify-self: start; }
+  .hero-mon { order: 1; margin-top: 26px; }
+  .hero-facts { order: 2; }
+  .review-card { order: 3; margin-top: 36px; }
+}
+/* 주제별 모니터(사례·안내 페이지 머리): 심장·뇌혈관·암·척추 */
+.topic-mon { margin-top: 24px; max-width: 360px; }
+.topic-mon .mon svg { height: 150px; background: linear-gradient(#123b25 1px, transparent 1px) 0 0 / 17px 17px, linear-gradient(90deg, #123b25 1px, transparent 1px) 0 0 / 17px 17px; }
+.topic-mon .mon svg.cta-view { height: 170px; }
+.topic-mon .mon svg.sp-view { height: 210px; }
+@media (min-width: 1180px) {
+  .has-topic > .topic-mon { float: right; width: 360px; margin: 4px 0 24px 40px; }
+  .has-topic > .summary-box { clear: both; }
+}
+@media (max-width: 1179px) {
+  .has-topic { display: flex; flex-direction: column; }
+  .has-topic > .topic-mon { order: 1; }
+  .has-topic > .article-meta ~ * { order: 2; }
+}
+/* 부정맥 안내: 정상 동리듬과 심실 조기박동을 나란히 */
+.arr-lane p { display: flex; gap: 8px; align-items: baseline; margin: 8px 0 2px; font: 600 12.5px/1.2 system-ui, sans-serif; color: #7fd3ff; }
+.arr-lane p .kcd { color: #f5c26b; font-size: 14px; }
+.topic-mon.arr-mon .mon svg { height: 96px; background: none; }
+.arr-mark { fill: #ff4d4d; font: 700 11px system-ui, sans-serif; text-anchor: middle; }
+/* 암: 조직 세포 사이를 지나 이형 세포에 멈추는 판독 표적 */
+.cx-cells circle { fill: none; stroke: #5ee08a; stroke-width: 1.2; opacity: .4; }
+.cx-cells .cx-nuc { fill: #5ee08a; stroke: none; opacity: .3; }
+.cx-atyp circle { fill: rgba(245, 194, 107, .08); stroke: #f5c26b; stroke-width: 1.6; }
+.cx-atyp path { fill: #f5c26b; opacity: .75; }
+.cx-atyp { animation: cx-glow 6s ease-in-out infinite; }
+.cx-ret path, .sp-ret path { fill: none; stroke: #7fd3ff; stroke-width: 2; filter: drop-shadow(0 0 3px #7fd3ff); }
+.cx-ret { animation: cx-ret 6s ease-in-out infinite; }
+@keyframes cx-ret { 0%, 100% { transform: translate(20px, 14px); } 30% { transform: translate(110px, 70px); } 55%, 85% { transform: translate(212px, 52px); } }
+@keyframes cx-glow { 0%, 50%, 92%, 100% { filter: none; } 60%, 84% { filter: drop-shadow(0 0 6px #f5c26b); } }
+/* 척추: 측면 영상, 스캔선과 표적이 L1 → 꼬리뼈 순서로 */
+.sp-body { fill: rgba(94, 224, 138, .1); stroke: #5ee08a; stroke-width: 1.4; }
+.sp-wedge { stroke: #f5c26b; fill: rgba(245, 194, 107, .12); }
+.sp-proc { fill: none; stroke: #5ee08a; stroke-width: 1.2; opacity: .5; }
+.sp-lab { fill: #7fd3ff; font: 600 10px system-ui, sans-serif; text-anchor: end; }
+.sp-scan { fill: rgba(94, 224, 138, .12); animation: sp-scan 4.6s ease-in-out infinite; }
+.sp-ret { animation: sp-ret 6s ease-in-out infinite; }
+@keyframes sp-scan { 0%, 100% { transform: translateY(-30px); } 50% { transform: translateY(230px); } }
+@keyframes sp-ret { 0%, 100% { transform: translate(120px, 8px); } 40% { transform: translate(120px, 8px); } 60%, 90% { transform: translate(127px, 190px); } }
+@media (max-width: 1180px) {
+  .heart-beat, .brain-flow { position: static; width: auto; max-width: 360px; margin: 0 0 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mon-trace, .mon-dot, .cta-pulse path, .cta-scan, .hm-scan i, .cx-atyp, .cx-ret, .sp-ret { animation: none; }
+  .cta-pulse, .cta-scan, .sp-scan { display: none; }
+  .hm-roll span { animation: none; }
+  .hm-roll span:first-child { opacity: 1; }
+}
